@@ -1,0 +1,42 @@
+.duo.contact { align-items: start; }
+.contact-intro { padding-block: 12px; }
+.contact-intro p { max-width: 43ch; }
+.contact-intro h2 span {
+  color: #b99afa;
+  background: linear-gradient(110deg, #c3a4ff, #92bafa 70%, #83ddce);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.contact-details { margin: 28px 0; }
+.contact-details > div { position: relative; padding-left: 60px; margin: 18px 0; }
+.contact-details dt { font-size: .83rem; color: #afb8ca; }
+.contact-details .tile { position: absolute; top: 0; left: 0; }
+.contact-details dd { margin: 0; overflow-wrap: anywhere; }
+.social-buttons { display: flex; gap: 10px; }
+.social-buttons a {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  color: #c5a9fb; background: #191d30; border: 1px solid #48405e; border-radius: 10px;
+  transition: transform .2s, border-color .2s;
+}
+.social-buttons a:hover { transform: translateY(-2px); border-color: #bba0ff; }
+.panel.contact-form { min-width: 0; background: linear-gradient(145deg, #191b30, #101625 54%, #112029); }
+.contact-form h3 { margin-bottom: 21px; font-size: 1.45rem; letter-spacing: -.035em; }
+.sender-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.contact-form label span { color: #bc9cff; }
+.contact-form input, .contact-form textarea { min-width: 0; }
+.contact-form .button { width: 100%; }
+.contact-form .button:disabled { cursor: wait; opacity: .8; transform: none; }
+.send-spinner { width: 17px; height: 17px; border: 2px solid #ffffff55; border-top-color: white; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .send-spinner { animation: send-spin .8s linear infinite; }
+  @keyframes send-spin { to { transform: rotate(1turn); } }
+}
+.send-status:not(:empty) { margin-top: 12px; color: #8fdfce; font-size: .9rem; }
+.send-status[data-state="error"] { color: #ffb5be; }
+@media (max-width: 760px) {
+  .contact-intro { padding-block: 0; }
+}
+@media (max-width: 540px) {
+  .sender-fields { grid-template-columns: 1fr; gap: 0; }
+  .panel.contact-form { padding: 20px; }
+}
